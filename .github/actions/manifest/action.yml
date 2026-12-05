@@ -1,0 +1,92 @@
+# =====================================================================
+#  manifest -- reconstruit l'image comme le fait build-push (amd64), puis
+#  regenere OU controle image.manifest.
+#
+#  Pourquoi : un override npm (npm-cve-autofix) fait bouger node_modules, et
+#  la deduplication npm deplace le manifeste des paquets PARENTS. La porte
+#  « Image manifest » de build-push exige la regeneration dans le MEME commit
+#  que la derive. Sans elle, build-push etait rouge du 2026-12-03 au 12-05
+#  (fast-xml-parser, ws, engine.io) et aucun correctif n'etait publie.
+#
+#  Meme chaine que le job amd64 du gabarit, aux memes actions et a la meme
+#  revision : `versions` (build-args), `prep` (stage construit une fois),
+#  puis l'image finale sans cache a partir du contexte nomme `prep`. La
+#  revision de jbsky/hardened-ci est lue dans le `uses:` de build-push.yml :
+#  une seule epingle, montee par le bump du gabarit.
+# =====================================================================
+name: manifest
+description: Reconstruit l'image comme build-push, puis regenere ou controle image.manifest
+
+inputs:
+  mode:
+    description: "'generate' (ecrit image.manifest) ou 'check' (echoue sur toute derive)"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Revision de hardened-ci epinglee par build-push.yml
+      id: hci
+      shell: bash
+      run: |
+        set -euo pipefail
+        case "${{ inputs.mode }}" in generate|check) ;; *)
+          echo "::error::mode inconnu : '${{ inputs.mode }}' (generate ou check)"; exit 1 ;;
+        esac
+        sha=$(sed -n 's|^ *uses: jbsky/hardened-ci/.github/workflows/build-push.yml@\([0-9a-f]\{40\}\).*|\1|p' .github/workflows/build-push.yml)
+        [ "$(printf '%s\n' "$sha" | grep -c .)" = 1 ] || {
+          echo "::error::une et une seule epingle sha de hardened-ci attendue dans build-push.yml, lu : '${sha}'"; exit 1; }
+        echo "sha=${sha}" >> "$GITHUB_OUTPUT"
+
+    - name: hardened-ci a la revision de build-push
+      uses: actions/checkout@v7
+      with:
+        repository: jbsky/hardened-ci
+        ref: ${{ steps.hci.outputs.sha }}
+        path: .hardened-ci
+
+    - name: Build-args depuis versions.json
+      id: build-args
+      uses: ./.hardened-ci/versions
+
+    - uses: docker/setup-buildx-action@v4
+
+    # Scope de cache a part : ce job ne doit pas ecrire dans celui de
+    # build-push (le stage prep est de toute facon reconstruit,
+    # no-cache-filters: prep).
+    - name: Build prep stage
+      id: prep
+      uses: ./.hardened-ci/prep
+      with:
+        context: .
+        file: Dockerfile
+        build-args: ${{ steps.build-args.outputs.build-args }}
+        platform: linux/amd64
+        image-name: uptime-kuma-hardened
+        cache-scope: uptime-kuma-hardened-manifest
+
+    - name: Build de l'image finale (sans cache, comme build-push)
+      uses: docker/build-push-action@v7
+      with:
+        context: .
+        file: Dockerfile
+        build-args: ${{ steps.build-args.outputs.build-args }}
+        build-contexts: ${{ steps.prep.outputs.context }}
+        platforms: linux/amd64
+        tags: localhost/uptime-kuma-hardened:latest
+        load: true
+        no-cache: true
+
+    - name: image.manifest (${{ inputs.mode }})
+      shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+      run: |
+        set -euo pipefail
+        img=localhost/uptime-kuma-hardened:latest
+        if [ "$MODE" = generate ]; then
+          .hardened-ci/scripts/image-manifest.py --generate "$img" -o image.manifest
+          git diff --stat -- image.manifest
+        else
+          .hardened-ci/scripts/image-manifest.py --check "$img" -m image.manifest
+        fi
