@@ -50,15 +50,12 @@ t('groupByPackage : ignore les paquets non-npm (os-pkgs)', () => {
 t('groupByPackage : une seule entree par paquet, ids regroupes', () => {
   const g = groupByPackage(RAPPORT);
   assert.strictEqual(g['body-parser'].installedVersion, '1.20.8');
-  assert.strictEqual(g['body-parser'].fixedVersionsCsv, '2.4.0, 1.20.9');
-  assert.deepStrictEqual(g['body-parser'].ids, ['CVE-2026-111181']);
+  assert.deepStrictEqual(g['body-parser'].vulns, { 'CVE-2026-111181': '2.4.0, 1.20.9' });
 });
 
 t('groupByPackage : les avis compagnons du meme paquet/version se regroupent', () => {
   const g = groupByPackage(RAPPORT);
-  assert.strictEqual(g.undici.ids.length, 2);
-  assert.ok(g.undici.ids.includes('CVE-2026-109869'));
-  assert.ok(g.undici.ids.includes('GHSA-4qv8-2p9j-2685'));
+  assert.deepStrictEqual(Object.keys(g.undici.vulns).sort(), ['CVE-2026-109869', 'GHSA-4qv8-2p9j-2685']);
 });
 
 // --- derogationExpiryFor : lire .trivyignore, jamais le modifier ----------
