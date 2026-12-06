@@ -149,6 +149,11 @@ RUN npm_config_build_from_source=true npm_config_sqlite=/usr npm_config_nodedir=
 # dans le SARIF de l'audit : du bruit qui noie les constats reels.
 RUN rm -rf node_modules/oracledb/build node_modules/cpu-features/deps
 
+# Paquets jamais charges par le serveur (tar, cross-spawn...), dont les CVE
+# faisaient rougir l'audit. Le script refuse tout appelant inconnu.
+COPY scripts/npm-retraits.js /tmp/npm-retraits.js
+RUN node /tmp/npm-retraits.js . && rm /tmp/npm-retraits.js
+
 # Plus aucun Dockerfile dans l'arbre : ceux qu'un paquet npm vend avec les
 # sources de son amont ne sont jamais construits ici, mais Trivy les scanne
 # dans l'image publiee. Un nouveau paquet qui en livre se tranche ici, il ne
