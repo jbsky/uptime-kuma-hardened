@@ -15,8 +15,7 @@ ARG UPTIME_KUMA_VERSION
 ARG UPTIME_KUMA_SHA256
 ARG IPUTILS_VERSION
 ARG IPUTILS_SHA256
-# Pas d'ARG ALPINE_VERSION : les FROM epinglent tag ET digest en litteral, et
-# scripts/versions-build-args.py --check compare ce tag a .alpine.
+# Pas d'ARG ALPINE_VERSION : les FROM epinglent tag ET digest en litteral.
 
 # --- fetch : sources verifiees, rien d'autre ---------------------------
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS fetch

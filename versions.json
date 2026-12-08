@@ -2,6 +2,5 @@
   "uptime-kuma": "2.5.13",
   "uptime-kuma_sha256": "9968240ba82b8d2de27debf1f8031d3f75106db53df4f283997a6425c4140d1e",
   "iputils": "20250605",
-  "iputils_sha256": "6f213700dbf96b5cc4499ca70cb15ecd69c09f405b06785bb4a1a10b572b6276",
-  "alpine": "3.25"
+  "iputils_sha256": "6f213700dbf96b5cc4499ca70cb15ecd69c09f405b06785bb4a1a10b572b6276"
 }
