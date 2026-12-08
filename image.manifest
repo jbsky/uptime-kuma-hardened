@@ -22,21 +22,27 @@ f 0755 0:0 elf usr/lib/libbrotlienc.so.1.<version>
 l usr/lib/libcares.so.2 -> libcares.so.2.<version>
 f 0755 0:0 elf usr/lib/libcares.so.2.<version>
 f 0755 0:0 elf usr/lib/libcrypto.so.3
+l usr/lib/libffi.so.8 -> libffi.so.8.<version>
+f 0755 0:0 elf usr/lib/libffi.so.8.<version>
 f 0644 0:0 elf usr/lib/libgcc_s.so.1
+l usr/lib/libhdr_histogram.so.6 -> libhdr_histogram.so.6.<version>
+f 0755 0:0 elf usr/lib/libhdr_histogram.so.6.<version>
 l usr/lib/libicudata.so.78 -> libicudata.so.78.<version>
 f 0755 0:0 elf usr/lib/libicudata.so.78.<version>
 l usr/lib/libicui18n.so.78 -> libicui18n.so.78.<version>
 f 0755 0:0 elf usr/lib/libicui18n.so.78.<version>
 l usr/lib/libicuuc.so.78 -> libicuuc.so.78.<version>
 f 0755 0:0 elf usr/lib/libicuuc.so.78.<version>
+l usr/lib/libllhttp.so.9.4 -> libllhttp.so.9.4.4
+f 0755 0:0 elf usr/lib/libllhttp.so.9.4.4
 l usr/lib/libnghttp2.so.14 -> libnghttp2.so.14.<version>
 f 0755 0:0 elf usr/lib/libnghttp2.so.14.<version>
-l usr/lib/libsimdjson.so.29 -> libsimdjson.so.29.<version>
-f 0755 0:0 elf usr/lib/libsimdjson.so.29.<version>
-l usr/lib/libsimdutf.so.34 -> libsimdutf.so.34.<version>
-f 0755 0:0 elf usr/lib/libsimdutf.so.34.<version>
-l usr/lib/libsqlite3.so.0 -> libsqlite3.so.3.53.4
-f 0755 0:0 elf usr/lib/libsqlite3.so.3.53.4
+l usr/lib/libsimdjson.so.37 -> libsimdjson.so.37.<version>
+f 0755 0:0 elf usr/lib/libsimdjson.so.37.<version>
+l usr/lib/libsimdutf.so.38 -> libsimdutf.so.38.<version>
+f 0755 0:0 elf usr/lib/libsimdutf.so.38.<version>
+l usr/lib/libsqlite3.so.0 -> libsqlite3.so.3.54.1
+f 0755 0:0 elf usr/lib/libsqlite3.so.3.54.1
 f 0755 0:0 elf usr/lib/libssl.so.3
 l usr/lib/libstdc++.so.6 -> libstdc++.so.6.<version>
 f 0755 0:0 elf usr/lib/libstdc++.so.6.<version>
