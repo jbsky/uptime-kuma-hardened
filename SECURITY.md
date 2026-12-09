@@ -57,7 +57,8 @@ Ce qui n'a de correctif que dans une nouvelle majeure n'est pas force :
 
 | Paquet | Correctif | Pourquoi la derogation |
 |---|---|---|
-| `nodemailer` 7.0.13 | 8.x a 10.x | charge (notifications et sonde SMTP), mais Kuma n'utilise ni l'option `raw` ni OAuth2, et les adresses analysees viennent de la configuration admin |
+| `nodemailer` 7.0.13 | 8.x a 10.x | charge (notifications et sonde SMTP), mais Kuma n'utilise ni l'option `raw` ni OAuth2, et les adresses analysees viennent de la configuration admin. Risque accepte : un deni de service par le serveur SMTP configure, s'il devient hostile |
+| `glob` 10.5.0, `minimatch` 9.0.9 | 14.x, 11.x | charges par `redbean-node`, qui liste un dossier fixe sans aucune option : ni pattern externe, ni `ignore`, ni `signal` |
 | `@azure/msal-node` 5.6.0 | 7.1.0 | tire par `@azure/identity` (authentification AAD de mssql). L'avis porte sur le flux « authorization code » ; Kuma ne fait aucune redirection navigateur, donc jamais ce flux |
 | `@tootallnate/once` 1.1.2 | 2.0.1 | tire par `http-proxy-agent`, utilise seulement par les moniteurs passant par un proxy. Avis LOW (CVSS 3.3) |
 
