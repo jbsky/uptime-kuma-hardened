@@ -37,6 +37,12 @@ GHSA-8vvx-rff5-p5rq exp:2027-01-06
 CVE-2026-110871 exp:2027-01-06
 # cache DNS global : servername TLS reutilise entre transports
 GHSA-6vj9-mwq6-2f5v exp:2027-01-06
+# deni de service par les reponses du serveur SMTP (avant authentification).
+# Code ATTEINT, par la sonde et les notifications : le risque accepte est un
+# serveur SMTP configure par l'admin qui deviendrait hostile, ou un
+# intermediaire sur une liaison en clair.
+GHSA-4ffr-jq9g-5ffx exp:2027-01-06
+GHSA-4g23-2xm8-66gc exp:2027-01-06
 
 # @azure/msal-node 5.6.0 -- correctif en 7.1.0, deux majeures. Tire par
 # @azure/identity, lui-meme pour l'authentification AAD de mssql. L'avis porte
@@ -56,9 +62,14 @@ CVE-2026-3449 exp:2027-01-06
 # modele local fixe -- jamais un pattern fourni par un attaquant. L'avis
 # (amplification de pattern -> DoS) exige un pattern controle, absent ici.
 CVE-2026-118764 exp:2027-01-06
+# escape() qui laisse passer des caracteres actifs : glob ne l'appelle que
+# pour son option `ignore`, jamais passee (verifie dans l'image 2.5.13).
+CVE-2026-140006 exp:2027-01-06
 
 # glob 10.5.0 (nested sous redbean-node) -- correctif en 14.x, quatre
 # majeures. Meme appel que ci-dessus (`glob.sync`, sans 2e argument) :
 # l'avis (contournement d'AbortSignal apres timeout) exige que l'appelant
 # passe une option `signal`, jamais le cas ici.
 CVE-2026-118773 exp:2027-01-06
+# option `ignore` contournee par des accolades dans `root` : ni l'une ni l'autre.
+CVE-2026-144291 exp:2027-01-06
