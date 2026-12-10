@@ -73,3 +73,10 @@ CVE-2026-140006 exp:2027-01-06
 CVE-2026-118773 exp:2027-01-06
 # option `ignore` contournee par des accolades dans `root` : ni l'une ni l'autre.
 CVE-2026-144291 exp:2027-01-06
+
+# mongodb 4.17.2 -- correctif en 7.8.0, trois majeures. CRITIQUE, mais
+# seulement pour une connexion `mongodb+srv://` dont un attaquant controle
+# les reponses DNS (cible SRV detournee, TLS verifie alors son certificat).
+# Seule la sonde de type mongodb charge le driver ; le parc n'en a aucune
+# (69 sondes exportees le 2026-12-03, aucune de ce type) et le DNS est interne.
+CVE-2026-126837 exp:2027-01-06

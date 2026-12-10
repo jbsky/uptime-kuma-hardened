@@ -36,3 +36,5 @@ ignore:
   - { vulnerability: GHSA-3g3m-2fjr-6pw4, package: { name: glob, version: 10.5.0, type: npm } }
   - { vulnerability: GHSA-c859-jr93-m5j4, package: { name: minimatch, version: 9.0.9, type: npm } }
   - { vulnerability: GHSA-c6wh-w8c3-cv3g, package: { name: glob, version: 10.5.0, type: npm } }
+  # mongodb 4.17.2 -- `mongodb+srv://` seulement, aucune sonde mongodb, cf. .trivyignore
+  - { vulnerability: GHSA-qmhq-mh7j-xr7c, package: { name: mongodb, version: 4.17.2, type: npm } }
