@@ -53,7 +53,12 @@ teste tel quel. `scripts/test.sh` et le deploiement le valident ici.
 
 ### Derogations (`.trivyignore`, `.grype.yaml`)
 
-Ce qui n'a de correctif que dans une nouvelle majeure n'est pas force :
+Ce qui n'a de correctif que dans une nouvelle majeure est desormais corrige
+automatiquement par `npm-cve-watch` (override, saut d'UNE majeure, meme fenetre
+`min-release-age`) : le build et les tests de `build-push` refusent un saut qui
+casse. Restent a un humain les paquets deja sous derogation ci-dessous (jamais
+sautes, meme apres l'echeance) et ceux dont les correctifs sont repartis sur
+plusieurs majeures :
 
 | Paquet | Correctif | Pourquoi la derogation |
 |---|---|---|
