@@ -150,5 +150,24 @@ uid="$(docker exec "${NAME}" /usr/bin/node -e 'process.stdout.write(process.getu
 if [ "${uid}" = "3001:3001" ]; then pass "node tourne en 3001:3001"; else fail "node tourne en ${uid}"; fi
 
 echo ""
+echo "--- Sondes de chargement a l'usage (paquets sous derogation ou sautes de majeure) ---"
+# test.sh ne cree aucune sonde ni notification : ces paquets ne se chargent
+# qu'a l'usage. Chaque sonde (scripts/probes/*.js) exerce le chemin reel de
+# Kuma dans un conteneur jetable, sans reseau, avec les copies de l'image.
+# C'est la porte d'un saut de majeure automatique (npm-cve-autofix).
+for probe in "$(dirname "$0")"/probes/*.js; do
+    nom="$(basename "${probe}" .js)"
+    if out="$(docker run --rm -i --network none --read-only \
+            --tmpfs /tmp:nodev,nosuid,size=16m,mode=1777 \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            --entrypoint /usr/bin/node -w /app "${IMAGE}" - < "${probe}" 2>&1)"; then
+        pass "sonde ${nom} : ${out##*$'\n'}"
+    else
+        fail "sonde ${nom}"
+        printf '%s\n' "${out}" | tail -8
+    fi
+done
+
+echo ""
 echo "=== Resultat : ${PASS} reussis, ${FAIL} en echec ==="
 [ "${FAIL}" -eq 0 ]
