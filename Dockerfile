@@ -18,7 +18,7 @@ ARG IPUTILS_SHA256
 # Pas d'ARG ALPINE_VERSION : les FROM epinglent tag ET digest en litteral.
 
 # --- fetch : sources verifiees, rien d'autre ---------------------------
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS fetch
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS fetch
 
 ARG UPTIME_KUMA_VERSION
 ARG UPTIME_KUMA_SHA256
@@ -72,7 +72,7 @@ RUN base="https://github.com/iputils/iputils/releases/download/${IPUTILS_VERSION
 # L'image officielle ne compile pas dist/ : elle le recoit tout fait du
 # processus de release. Ici vite tourne sur les sources du tag, avec les
 # devDependencies du lockfile, dans un stage qui n'est pas publie.
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS web
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS web
 
 RUN sed -i 's|https://|http://|g' /etc/apk/repositories
 RUN --mount=type=secret,id=ca-certs,required=false \
@@ -90,7 +90,7 @@ RUN npm ci --no-audit --no-fund --ignore-scripts \
  && test -s dist/index.html
 
 # --- deps : node_modules de production, module natif compile ici -------
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS deps
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS deps
 
 RUN sed -i 's|https://|http://|g' /etc/apk/repositories
 RUN --mount=type=secret,id=ca-certs,required=false \
@@ -187,7 +187,7 @@ RUN find node_modules -type f \
 # net.ipv4.ping_group_range (cf. README). Alpine applique un seul correctif
 # (getopt_long, pour les options placees apres l'hote) : pas un correctif de
 # securite, et @louislam/ping met l'hote en dernier.
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS ping
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS ping
 
 RUN sed -i 's|https://|http://|g' /etc/apk/repositories \
  && apk add --no-cache build-base meson linux-headers
@@ -212,7 +212,7 @@ RUN meson setup build --buildtype=plain -Db_pie=true \
  && rm /tmp/ping.dyn
 
 # --- gobuilder : init statique (entrypoint + healthcheck + setup-dirs) -
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS gobuilder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS gobuilder
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -227,7 +227,7 @@ RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
 # Full RELRO, BIND_NOW, NX, canari, -O2 et LTO -- recompiler n'apporte aucun
 # flag, grossit le binaire (OpenSSL et ICU embarques) et lie les correctifs
 # OpenSSL au rythme des releases Node au lieu de celui d'Alpine.
-FROM alpine:3.25@sha256:5cae533270ab7301a6d13ec3c452b0c9e5b5072dd042cd66a03b3d870b7ee0f1 AS prep
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS prep
 
 RUN sed -i 's|https://|http://|g' /etc/apk/repositories \
  && apk upgrade --no-cache \
