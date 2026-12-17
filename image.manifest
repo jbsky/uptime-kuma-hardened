@@ -438,7 +438,7 @@ count 4 app/node_modules/safe-buffer/
 count 7 app/node_modules/safer-buffer/
 count 5 app/node_modules/sax/
 count 19 app/node_modules/seek-bzip/
-count 56 app/node_modules/semver/
+count 59 app/node_modules/semver/
 count 32 app/node_modules/send/
 count 5 app/node_modules/serve-static/
 count 5 app/node_modules/set-blocking/
@@ -460,7 +460,7 @@ count 29 app/node_modules/socks/
 count 7 app/node_modules/sparse-bitfield/
 count 42 app/node_modules/split2/
 count 11 app/node_modules/sprintf-js/
-count 7 app/node_modules/sql-escaper/
+count 11 app/node_modules/sql-escaper/
 count 7 app/node_modules/sqlstring/
 count 8 app/node_modules/ssh2-sftp-client/
 count 161 app/node_modules/ssh2/
