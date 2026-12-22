@@ -343,8 +343,7 @@ count 232 app/node_modules/mongodb/
 count 124 app/node_modules/mqtt/
 count 4 app/node_modules/ms/
 count 55 app/node_modules/mssql/
-count 151 app/node_modules/mysql2/
-count 4 app/node_modules/named-placeholders/
+count 157 app/node_modules/mysql2/
 count 54 app/node_modules/nan/
 count 25 app/node_modules/nanoid/
 count 9 app/node_modules/native-duplexpair/

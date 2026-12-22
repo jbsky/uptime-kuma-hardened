@@ -55,9 +55,9 @@
         ]
     },
     "mysql2": {
-        "version": "3.24.4",
+        "version": "3.25.0",
         "fixes": [
-            "GHSA-3f6p-5ww8-9rcr"
+            "CVE-2026-139877"
         ]
     },
     "protobufjs": {
