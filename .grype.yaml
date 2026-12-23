@@ -42,3 +42,6 @@ ignore:
   - { vulnerability: GHSA-2mw9-3rwf-qwcg, package: { name: tedious, version: 19.2.2, type: npm } }
   # parse5 7.3.0 -- seul cheerio (page de statut, HTML de Kuma), cf. .trivyignore
   - { vulnerability: GHSA-wp8c-jm64-5g84, package: { name: parse5, version: 7.3.0, type: npm } }
+  # domutils 3.2.2 -- meme chaine cheerio que parse5, cf. .trivyignore
+  - { vulnerability: GHSA-42h4-gpjh-8xhf, package: { name: domutils, version: 3.2.2, type: npm } }
+  - { vulnerability: GHSA-67qx-9g9r-35qr, package: { name: domutils, version: 3.2.2, type: npm } }

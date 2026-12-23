@@ -98,3 +98,12 @@ CVE-2026-150442 exp:2027-01-06
 # sur des paires de substitution UTF-16 mal formees) exige un HTML piege
 # fourni a ce parseur. A rejustifier si cheerio analyse une source externe.
 CVE-2026-133245 exp:2027-01-06
+
+# domutils 3.2.2 -- correctif en 4.1.0, nouvelle majeure, refusee par cheerio
+# 1.2.0 (domutils ^3.x) ; charge par cheerio, cheerio-select, css-select et
+# htmlparser2, donc par la seule page de statut, sur le meme HTML que parse5
+# ci-dessus. removeSubsets() (CVE-2026-145165) exige un document geant ou tres
+# imbrique ; getFeed() (CVE-2026-145164) analyse des flux RSS/Atom, ce que le
+# serveur ne fait jamais avec cette bibliotheque. Memes conditions de reexamen.
+CVE-2026-145165 exp:2027-01-06
+CVE-2026-145164 exp:2027-01-06
