@@ -89,3 +89,12 @@ CVE-2026-126837 exp:2027-01-06
 # exportees le 2026-12-03). A rejustifier si une sonde sqlserver apparait.
 # Correctif amont possible : mssql >= 12.7 accepte tedious 20 (Kuma : ~12.0.0).
 CVE-2026-150442 exp:2027-01-06
+
+# parse5 7.3.0 -- correctif en 8.1.1, nouvelle majeure, que meme cheerio 1.2.0
+# (sa derniere version) n'accepte pas (parse5 ^7.3.0). Seul appelant :
+# cheerio, dans server/model/status_page.js, qui analyse l'index.html de Kuma
+# lui-meme enrichi du titre, de la description et du script d'analyse saisis
+# par l'admin -- jamais du HTML d'un site surveille. L'avis (deni de service
+# sur des paires de substitution UTF-16 mal formees) exige un HTML piege
+# fourni a ce parseur. A rejustifier si cheerio analyse une source externe.
+CVE-2026-133245 exp:2027-01-06
