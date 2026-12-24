@@ -106,7 +106,7 @@ count 12 app/node_modules/asn1/
 count 21 app/node_modules/asynckit/
 count 7 app/node_modules/await-lock/
 count 11 app/node_modules/aws-ssl-profiles/
-count 89 app/node_modules/axios/
+count 92 app/node_modules/axios/
 count 11 app/node_modules/badge-maker/
 count 6 app/node_modules/balanced-match/
 count 15 app/node_modules/barse/
@@ -409,7 +409,6 @@ count 9 app/node_modules/promise-retry/
 count 6 app/node_modules/promisify-child-process/
 count 82 app/node_modules/protobufjs/
 count 5 app/node_modules/proxy-addr/
-count 7 app/node_modules/proxy-from-env/
 count 16 app/node_modules/psl/
 count 11 app/node_modules/pump/
 count 5 app/node_modules/punycode/

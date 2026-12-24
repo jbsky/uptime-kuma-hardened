@@ -8,10 +8,9 @@
         ]
     },
     "axios": {
-        "version": "0.34.0",
+        "version": "0.36.0",
         "fixes": [
-            "GHSA-gcfj-64vw-6mp9",
-            "GHSA-x97p-jq2g-jp4f"
+            "CVE-2026-144616"
         ]
     },
     "engine.io": {
