@@ -349,4 +349,4 @@ HEALTHCHECK --interval=60s --timeout=30s --start-period=180s --retries=5 \
     CMD ["/usr/local/bin/init", "--healthcheck"]
 
 ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/init"]
-# cve-rebuild 2026-12-18 CVE-2026-124747 -- paquets Alpine corriges, pris par apk upgrade du stage prep (cve-watch run 50286510096)
+# cve-rebuild 2026-12-31 CVE-2026-154739, CVE-2026-154740 -- paquets Alpine corriges, pris par apk upgrade du stage prep (cve-watch run 52972498474)
