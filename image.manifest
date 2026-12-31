@@ -59,7 +59,7 @@ count 32 app/node_modules/.bin/
 count 711 app/node_modules/@aws-sdk/
 count 9 app/node_modules/@aws/
 count 55 app/node_modules/@azure-rest/
-count 2861 app/node_modules/@azure/
+count 2866 app/node_modules/@azure/
 count 5 app/node_modules/@gar/
 count 251 app/node_modules/@grpc/
 count 15 app/node_modules/@hey-api/
@@ -77,7 +77,7 @@ count 77 app/node_modules/@protobufjs/
 count 609 app/node_modules/@redis/
 count 122 app/node_modules/@scure/
 count 7 app/node_modules/@sindresorhus/
-count 921 app/node_modules/@smithy/
+count 922 app/node_modules/@smithy/
 count 11 app/node_modules/@socket.io/
 count 7 app/node_modules/@szmarczak/
 count 11 app/node_modules/@tediousjs/
@@ -87,7 +87,7 @@ count 348 app/node_modules/@typespec/
 count 19 app/node_modules/@vvo/
 count 4 app/node_modules/abbrev/
 count 11 app/node_modules/abort-controller/
-count 17 app/node_modules/accepts/
+count 5 app/node_modules/accepts/
 count 6 app/node_modules/agent-base/
 count 9 app/node_modules/agentkeepalive/
 count 4 app/node_modules/aggregate-error/
@@ -365,7 +365,7 @@ count 12 app/node_modules/nth-check/
 count 18 app/node_modules/number-allocator/
 count 4 app/node_modules/object-assign/
 count 6 app/node_modules/object-hash/
-count 38 app/node_modules/object-inspect/
+count 11 app/node_modules/object-inspect/
 count 5 app/node_modules/oidc-token-hash/
 count 4 app/node_modules/on-finished/
 count 5 app/node_modules/on-headers/
@@ -481,7 +481,7 @@ count 146 app/node_modules/tedious/
 count 6 app/node_modules/telnet-client/
 count 12 app/node_modules/thirty-two/
 count 4 app/node_modules/tildify/
-count 56 app/node_modules/tldts-core/
+count 59 app/node_modules/tldts-core/
 count 31 app/node_modules/tldts/
 count 5 app/node_modules/toidentifier/
 count 13 app/node_modules/tough-cookie/
@@ -640,15 +640,15 @@ dup 2 5989 app/node_modules/@azure/keyvault-keys/dist/browser/static-helpers/url
 dup 2 6468 app/node_modules/@azure/keyvault-keys/dist/browser/transformations.js app/node_modules/@azure/keyvault-keys/dist/esm/transformations.js
 dup 3 1249 app/node_modules/@azure/logger/dist/browser/index.js app/node_modules/@azure/logger/dist/esm/index.js app/node_modules/@azure/logger/dist/react-native/index.js
 dup 3 1094 app/node_modules/@azure/msal-browser/LICENSE app/node_modules/@azure/msal-common/LICENSE app/node_modules/@azure/msal-node/node_modules/@azure/msal-common/LICENSE
-dup 2 4538 app/node_modules/@azure/msal-common/README.md app/node_modules/@azure/msal-node/node_modules/@azure/msal-common/README.md
 dup 2 4196 app/node_modules/@azure/msal-common/dist-browser/account/AccountInfo.mjs app/node_modules/@azure/msal-common/dist/account/AccountInfo.mjs
 dup 2 2363 app/node_modules/@azure/msal-common/dist-browser/account/AuthToken.mjs app/node_modules/@azure/msal-common/dist/account/AuthToken.mjs
 dup 2 1483 app/node_modules/@azure/msal-common/dist-browser/account/ClientInfo.mjs app/node_modules/@azure/msal-common/dist/account/ClientInfo.mjs
 dup 2 1870 app/node_modules/@azure/msal-common/dist-browser/authority/AuthorityFactory.mjs app/node_modules/@azure/msal-common/dist/authority/AuthorityFactory.mjs
 dup 2 10877 app/node_modules/@azure/msal-common/dist-browser/cache/utils/CacheHelpers.mjs app/node_modules/@azure/msal-common/dist/cache/utils/CacheHelpers.mjs
-dup 2 4756 app/node_modules/@azure/msal-common/dist-browser/config/ClientConfiguration.mjs app/node_modules/@azure/msal-common/dist/config/ClientConfiguration.mjs
+dup 2 4822 app/node_modules/@azure/msal-common/dist-browser/config/ClientConfiguration.mjs app/node_modules/@azure/msal-common/dist/config/ClientConfiguration.mjs
 dup 2 3972 app/node_modules/@azure/msal-common/dist-browser/constants/AADServerParamKeys.mjs app/node_modules/@azure/msal-common/dist/constants/AADServerParamKeys.mjs
-dup 2 6483 app/node_modules/@azure/msal-common/dist-browser/crypto/DpopProofGenerator.mjs app/node_modules/@azure/msal-common/dist/crypto/DpopProofGenerator.mjs
+dup 2 1662 app/node_modules/@azure/msal-common/dist-browser/crypto/DpopNonceUtils.mjs app/node_modules/@azure/msal-common/dist/crypto/DpopNonceUtils.mjs
+dup 2 6274 app/node_modules/@azure/msal-common/dist-browser/crypto/DpopProofGenerator.mjs app/node_modules/@azure/msal-common/dist/crypto/DpopProofGenerator.mjs
 dup 2 1757 app/node_modules/@azure/msal-common/dist-browser/crypto/ICrypto.mjs app/node_modules/@azure/msal-common/dist/crypto/ICrypto.mjs
 dup 2 2911 app/node_modules/@azure/msal-common/dist-browser/crypto/JoseHeader.mjs app/node_modules/@azure/msal-common/dist/crypto/JoseHeader.mjs
 dup 2 4428 app/node_modules/@azure/msal-common/dist-browser/crypto/PopTokenGenerator.mjs app/node_modules/@azure/msal-common/dist/crypto/PopTokenGenerator.mjs
@@ -660,16 +660,16 @@ dup 2 2997 app/node_modules/@azure/msal-common/dist-browser/error/InteractionReq
 dup 2 1828 app/node_modules/@azure/msal-common/dist-browser/error/InteractionRequiredAuthErrorCodes.mjs app/node_modules/@azure/msal-common/dist/error/InteractionRequiredAuthErrorCodes.mjs
 dup 2 1369 app/node_modules/@azure/msal-common/dist-browser/error/NetworkError.mjs app/node_modules/@azure/msal-common/dist/error/NetworkError.mjs
 dup 2 1817 app/node_modules/@azure/msal-common/dist-browser/error/PlatformBrokerError.mjs app/node_modules/@azure/msal-common/dist/error/PlatformBrokerError.mjs
-dup 2 5412 app/node_modules/@azure/msal-common/dist-browser/index.mjs app/node_modules/@azure/msal-common/dist/index.mjs
+dup 2 5509 app/node_modules/@azure/msal-common/dist-browser/index.mjs app/node_modules/@azure/msal-common/dist/index.mjs
 dup 2 9517 app/node_modules/@azure/msal-common/dist-browser/logger/Logger.mjs app/node_modules/@azure/msal-common/dist/logger/Logger.mjs
 dup 2 1054 app/node_modules/@azure/msal-common/dist-browser/network/RequestThumbprint.mjs app/node_modules/@azure/msal-common/dist/network/RequestThumbprint.mjs
 dup 2 1504 app/node_modules/@azure/msal-common/dist-browser/network/ResponseHeaders.mjs app/node_modules/@azure/msal-common/dist/network/ResponseHeaders.mjs
 dup 2 4136 app/node_modules/@azure/msal-common/dist-browser/network/ThrottlingUtils.mjs app/node_modules/@azure/msal-common/dist/network/ThrottlingUtils.mjs
-dup 2 3041 app/node_modules/@azure/msal-common/dist-browser/request/AuthenticationHeaderParser.mjs app/node_modules/@azure/msal-common/dist/request/AuthenticationHeaderParser.mjs
+dup 2 4783 app/node_modules/@azure/msal-common/dist-browser/request/AuthenticationHeaderParser.mjs app/node_modules/@azure/msal-common/dist/request/AuthenticationHeaderParser.mjs
 dup 2 1468 app/node_modules/@azure/msal-common/dist-browser/request/BaseAuthRequest.mjs app/node_modules/@azure/msal-common/dist/request/BaseAuthRequest.mjs
-dup 2 20378 app/node_modules/@azure/msal-common/dist-browser/request/RequestParameterBuilder.mjs app/node_modules/@azure/msal-common/dist/request/RequestParameterBuilder.mjs
+dup 2 20465 app/node_modules/@azure/msal-common/dist-browser/request/RequestParameterBuilder.mjs app/node_modules/@azure/msal-common/dist/request/RequestParameterBuilder.mjs
 dup 2 7374 app/node_modules/@azure/msal-common/dist-browser/request/ScopeSet.mjs app/node_modules/@azure/msal-common/dist/request/ScopeSet.mjs
-dup 2 1734 app/node_modules/@azure/msal-common/dist-browser/telemetry/performance/PerformanceEvent.mjs app/node_modules/@azure/msal-common/dist/telemetry/performance/PerformanceEvent.mjs
+dup 2 1768 app/node_modules/@azure/msal-common/dist-browser/telemetry/performance/PerformanceEvent.mjs app/node_modules/@azure/msal-common/dist/telemetry/performance/PerformanceEvent.mjs
 dup 2 4056 app/node_modules/@azure/msal-common/dist-browser/telemetry/performance/PerformanceEvents.mjs app/node_modules/@azure/msal-common/dist/telemetry/performance/PerformanceEvents.mjs
 dup 2 1507 app/node_modules/@azure/msal-common/dist-browser/telemetry/performance/StubPerformanceClient.mjs app/node_modules/@azure/msal-common/dist/telemetry/performance/StubPerformanceClient.mjs
 dup 2 11868 app/node_modules/@azure/msal-common/dist-browser/telemetry/server/ServerTelemetryManager.mjs app/node_modules/@azure/msal-common/dist/telemetry/server/ServerTelemetryManager.mjs
@@ -794,7 +794,7 @@ dup 2 11964 app/node_modules/@noble/curves/src/secp256k1.ts app/node_modules/@sc
 dup 3 11357 app/node_modules/@pkgjs/parseargs/LICENSE app/node_modules/bson/LICENSE.md app/node_modules/prometheus-api-metrics/LICENSE
 dup 9 1505 app/node_modules/@protobufjs/aspromise/LICENSE app/node_modules/@protobufjs/base64/LICENSE app/node_modules/@protobufjs/codegen/LICENSE app/node_modules/@protobufjs/eventemitter/LICENSE app/node_modules/@protobufjs/fetch/LICENSE app/node_modules/@protobufjs/float/LICENSE app/node_modules/@protobufjs/path/LICENSE app/node_modules/@protobufjs/pool/LICENSE app/node_modules/@protobufjs/utf8/LICENSE
 dup 2 1122 app/node_modules/@scure/bip32/LICENSE app/node_modules/@scure/bip39/LICENSE
-dup 2 50021 app/node_modules/@smithy/core/dist-cjs/submodules/serde/index.browser.js app/node_modules/@smithy/core/dist-cjs/submodules/serde/index.native.js
+dup 2 51098 app/node_modules/@smithy/core/dist-cjs/submodules/serde/index.browser.js app/node_modules/@smithy/core/dist-cjs/submodules/serde/index.native.js
 dup 3 1071 app/node_modules/@szmarczak/http-timer/LICENSE app/node_modules/defer-to-connect/LICENSE app/node_modules/http2-wrapper/LICENSE
 dup 26 1141 app/node_modules/@types/accepts/LICENSE app/node_modules/@types/body-parser/LICENSE app/node_modules/@types/connect/LICENSE app/node_modules/@types/content-disposition/LICENSE app/node_modules/@types/cookies/LICENSE app/node_modules/@types/cors/LICENSE app/node_modules/@types/express-serve-static-core/LICENSE app/node_modules/@types/express/LICENSE app/node_modules/@types/http-assert/LICENSE app/node_modules/@types/http-cache-semantics/LICENSE app/node_modules/@types/http-errors/LICENSE app/node_modules/@types/keygrip/LICENSE app/node_modules/@types/koa-compose/LICENSE app/node_modules/@types/koa/LICENSE app/node_modules/@types/mime/LICENSE app/node_modules/@types/node/LICENSE app/node_modules/@types/qs/LICENSE app/node_modules/@types/range-parser/LICENSE app/node_modules/@types/readable-stream/LICENSE app/node_modules/@types/send/LICENSE app/node_modules/@types/serve-static/LICENSE app/node_modules/@types/serve-static/node_modules/@types/send/LICENSE app/node_modules/@types/webidl-conversions/LICENSE app/node_modules/@types/whatwg-url/LICENSE app/node_modules/@types/ws/LICENSE app/node_modules/redbean-node/node_modules/@types/node/LICENSE
 dup 2 4461 app/node_modules/@typespec/ts-http-runtime/dist/browser/client/multipart.js app/node_modules/@typespec/ts-http-runtime/dist/react-native/client/multipart.js
@@ -826,9 +826,6 @@ dup 3 5063 app/node_modules/@typespec/ts-http-runtime/dist/browser/util/sanitize
 dup 2 1904 app/node_modules/@typespec/ts-http-runtime/dist/browser/util/sha256.common.js app/node_modules/@typespec/ts-http-runtime/dist/react-native/util/sha256.common.js
 dup 2 1157 app/node_modules/@typespec/ts-http-runtime/dist/browser/util/uuidUtils.common.js app/node_modules/@typespec/ts-http-runtime/dist/react-native/util/uuidUtils.common.js
 dup 2 1167 app/node_modules/accepts/LICENSE app/node_modules/mime-types/LICENSE
-dup 2 1177 app/node_modules/accepts/node_modules/negotiator/LICENSE app/node_modules/negotiator/LICENSE
-dup 2 3081 app/node_modules/accepts/node_modules/negotiator/lib/charset.js app/node_modules/negotiator/lib/charset.js
-dup 2 3409 app/node_modules/accepts/node_modules/negotiator/lib/language.js app/node_modules/negotiator/lib/language.js
 dup 3 1101 app/node_modules/agent-base/LICENSE app/node_modules/https-proxy-agent/LICENSE app/node_modules/socks-proxy-agent/LICENSE
 dup 19 1109 app/node_modules/aggregate-error/license app/node_modules/ansi-regex/license app/node_modules/ansi-styles/license app/node_modules/clean-stack/license app/node_modules/env-paths/license app/node_modules/got/license app/node_modules/indent-string/license app/node_modules/is-fullwidth-code-point/license app/node_modules/knex/node_modules/resolve-from/license app/node_modules/make-dir/license app/node_modules/path-key/license app/node_modules/quick-lru/license app/node_modules/redbean-node/node_modules/resolve-from/license app/node_modules/shebang-regex/license app/node_modules/string-width-cjs/license app/node_modules/string-width/license app/node_modules/strip-ansi-cjs/license app/node_modules/strip-ansi/license app/node_modules/tildify/license
 dup 2 1071 app/node_modules/anafanafo/LICENSE app/node_modules/char-width-table-consumer/LICENSE
